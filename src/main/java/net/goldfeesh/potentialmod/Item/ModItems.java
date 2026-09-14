@@ -16,6 +16,7 @@ import java.util.function.Function;
 
 public class ModItems {
     public static final Item RINGBASE = registerItem("ring_base", Item::new);
+    public static final Item USELESSRING = registerItem("useless_ring", Item::new);
 
 
     private static Item registerItem(String name, Function<Item.Properties, Item> function){

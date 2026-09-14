@@ -17,6 +17,7 @@ public class ModCreativeModeTabs {
                     .title(Component.translatable("creativemodetab.potentialmod.rings"))
                     .displayItems((parameters, output) -> {
                         output.accept(ModItems.RINGBASE);
+                        output.accept(ModItems.USELESSRING);
                     })
                     .build());
 
