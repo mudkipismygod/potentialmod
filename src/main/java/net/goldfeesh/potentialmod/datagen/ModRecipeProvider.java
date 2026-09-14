@@ -7,8 +7,12 @@ import net.minecraft.core.HolderLookup;
 import net.minecraft.data.recipes.RecipeCategory;
 import net.minecraft.data.recipes.RecipeOutput;
 import net.minecraft.data.recipes.RecipeProvider;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.crafting.CookingBookCategory;
+import net.minecraft.world.level.ItemLike;
 
+import java.util.List;
 import java.util.concurrent.CompletableFuture;
 
 public class ModRecipeProvider extends FabricRecipeProvider {
@@ -22,6 +26,9 @@ public class ModRecipeProvider extends FabricRecipeProvider {
 
             @Override
             public void buildRecipes() {
+                List<ItemLike> UselessRingSmeltables = List.of(ModItems.RINGBASE);
+                        oreSmelting(UselessRingSmeltables, RecipeCategory.MISC, CookingBookCategory.MISC, ModItems.USELESSRING, 0f, 200, "rings");
+
                 shaped(RecipeCategory.MISC, ModItems.RINGBASE)
                         .pattern(" R ")
                         .pattern("R R")
