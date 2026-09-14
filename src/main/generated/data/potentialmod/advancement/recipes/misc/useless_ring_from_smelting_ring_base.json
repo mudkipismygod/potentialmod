@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_ring_base": {
+      "conditions": {
+        "items": [
+          {
+            "items": "potentialmod:ring_base"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "potentialmod:useless_ring_from_smelting_ring_base"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_ring_base"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "potentialmod:useless_ring_from_smelting_ring_base"
+    ]
+  }
+}
