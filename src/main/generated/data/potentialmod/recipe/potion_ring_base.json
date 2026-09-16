@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": "minecraft:blaze_powder",
+    "R": "potentialmod:ring_base",
+    "W": "minecraft:nether_wart"
+  },
+  "pattern": [
+    "WBW",
+    "BRB",
+    "WBW"
+  ],
+  "result": {
+    "id": "potentialmod:potion_ring_base"
+  }
+}
