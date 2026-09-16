@@ -1,8 +1,6 @@
 {
   "item.potentialmod.ring_base": "Ring Base",
   "creativemodetab.potentialmod.rings": "Rings",
-  "item.potentialmod.useless_ring": "Useless Ring"
-
-
-
+  "item.potentialmod.useless_ring": "Useless Ring",
+  "item.potentialmod.potion_ring_base":"Potion Ring Base"
 }
