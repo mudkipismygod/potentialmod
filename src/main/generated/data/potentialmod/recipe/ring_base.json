@@ -2,12 +2,12 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "R": "minecraft:iron_ingot"
+    "I": "minecraft:iron_ingot"
   },
   "pattern": [
-    " R ",
-    "R R",
-    " R "
+    " I ",
+    "I I",
+    " I "
   ],
   "result": {
     "id": "potentialmod:ring_base"

@@ -18,7 +18,9 @@ fabricApi {
 
 dependencies {
 	// To change the versions see the gradle.properties file
+	//ring slots dependancy
 	implementation "eu.pb4:trinkets:${trinkets_version}"
+
 	minecraft "com.mojang:minecraft:${project.minecraft_version}"
 	implementation "net.fabricmc:fabric-loader:${project.loader_version}"
 
