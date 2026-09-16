@@ -18,6 +18,7 @@ public class ModCreativeModeTabs {
                     .displayItems((parameters, output) -> {
                         output.accept(ModItems.RINGBASE);
                         output.accept(ModItems.USELESSRING);
+                        output.accept(ModItems.POTIONRINGBASE);
                     })
                     .build());
 
