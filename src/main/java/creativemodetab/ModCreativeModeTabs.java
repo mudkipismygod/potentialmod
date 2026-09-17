@@ -19,6 +19,8 @@ public class ModCreativeModeTabs {
                         output.accept(ModItems.RINGBASE);
                         output.accept(ModItems.USELESSRING);
                         output.accept(ModItems.POTIONRINGBASE);
+                        output.accept(ModItems.POTIONRINGSPEED);
+                        output.accept(ModItems.POTIONRINGINVISIBILITY);
                     })
                     .build());
 

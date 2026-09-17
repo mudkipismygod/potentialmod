@@ -48,11 +48,30 @@ public class ModRecipeProvider extends FabricRecipeProvider {
                         .pattern(" I ")
                         .pattern("I I")
                         .pattern(" I ")
-                        .define('I', net.minecraft.world.item.Items.IRON_INGOT)
-                        .unlockedBy(getHasName(net.minecraft.world.item.Items.IRON_INGOT), has(Items.IRON_INGOT))
+                        .define('I', Items.IRON_INGOT)
+                        .unlockedBy(getHasName(Items.IRON_INGOT), has(Items.IRON_INGOT))
                         .save(output);
 
 
+                shaped (RecipeCategory.MISC, ModItems.POTIONRINGSPEED)
+                        .pattern("GSG")
+                        .pattern("SRS")
+                        .pattern("GSG")
+                        .define('G', Items.GLOWSTONE_DUST)
+                        .define('R', ModItems.POTIONRINGBASE)
+                        .define('S', Items.SUGAR)
+                        .unlockedBy(getHasName(ModItems.POTIONRINGBASE), has(ModItems.POTIONRINGBASE))
+                        .save(output);
+
+                shaped (RecipeCategory.MISC, ModItems.POTIONRINGINVISIBILITY)
+                        .pattern("GFG")
+                        .pattern("FRF")
+                        .pattern("GFG")
+                        .define('G', Items.GOLDEN_CARROT)
+                        .define('R', ModItems.POTIONRINGBASE)
+                        .define('F', Items.FERMENTED_SPIDER_EYE)
+                        .unlockedBy(getHasName(ModItems.POTIONRINGBASE), has(ModItems.POTIONRINGBASE))
+                        .save(output);
 
             }
 
