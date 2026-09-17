@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "F": "minecraft:fermented_spider_eye",
+    "G": "minecraft:golden_carrot",
+    "R": "potentialmod:potion_ring_base"
+  },
+  "pattern": [
+    "GFG",
+    "FRF",
+    "GFG"
+  ],
+  "result": {
+    "id": "potentialmod:potion_ring_invisibility"
+  }
+}

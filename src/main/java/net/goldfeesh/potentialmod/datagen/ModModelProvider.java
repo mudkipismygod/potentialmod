@@ -1,5 +1,6 @@
 package net.goldfeesh.potentialmod.datagen;
 
+import eu.pb4.trinkets.api.client.renderer.element.ModelTrinketElement;
 import net.fabricmc.fabric.api.client.datagen.v1.provider.FabricModelProvider;
 import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
 import net.goldfeesh.potentialmod.Item.ModItems;
@@ -23,5 +24,7 @@ public class ModModelProvider extends FabricModelProvider {
         itemModelGenerators.generateFlatItem(ModItems.RINGBASE, ModelTemplates.FLAT_ITEM);
         itemModelGenerators.generateFlatItem(ModItems.USELESSRING, ModelTemplates.FLAT_ITEM);
         itemModelGenerators.generateFlatItem(ModItems.POTIONRINGBASE, ModelTemplates.FLAT_ITEM);
+        itemModelGenerators.generateFlatItem(ModItems.POTIONRINGSPEED, ModelTemplates.FLAT_ITEM);
+        itemModelGenerators.generateFlatItem(ModItems.POTIONRINGINVISIBILITY,ModelTemplates.FLAT_ITEM);
     }
 }

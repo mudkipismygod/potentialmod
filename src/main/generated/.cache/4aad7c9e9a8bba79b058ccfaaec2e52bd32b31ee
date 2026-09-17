@@ -1,7 +1,11 @@
 // 26.1.2	-999999999-01-01T00:00:00	potentialmod/Model Definitions
 16ce6238b7b793c74c14948a83128b51a027b3f0 assets/potentialmod/items/potion_ring_base.json
+c463ea405460de8268288ef998aaee4f031c79b1 assets/potentialmod/items/potion_ring_invisibility.json
+f2d59af9932f4638fb447f38209b25f5a8147d2c assets/potentialmod/items/potion_ring_speed.json
 3bce3176557e8c7ecf17799037b2cb4b17151a07 assets/potentialmod/items/ring_base.json
 e2c1b949d3292688a8301c70267435b5d68820d4 assets/potentialmod/items/useless_ring.json
 36806e7d11bb27d1fe6f16e1ddbd64f8eec789dc assets/potentialmod/models/item/potion_ring_base.json
+878b2ba7ffb62a4c8a837f9bd7f2eb458deddc4f assets/potentialmod/models/item/potion_ring_invisibility.json
+059f25240ea33b5b55856b9649009881e9353a26 assets/potentialmod/models/item/potion_ring_speed.json
 4eb8d5fb976dde602edb9be2e0f0a859d46e700e assets/potentialmod/models/item/ring_base.json
 80d0a5ee56f1a6a8dddfb47349ea696b6b842518 assets/potentialmod/models/item/useless_ring.json

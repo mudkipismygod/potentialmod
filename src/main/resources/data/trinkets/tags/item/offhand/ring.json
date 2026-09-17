@@ -1,6 +1,9 @@
 {
   "replace": false,
   "values": [
-    "potentialmod:useless_ring"
+    "potentialmod:useless_ring",
+    "potentialmod:potion_ring_speed",
+    "potentialmod:potion_ring_invisibility"
+
   ]
 }

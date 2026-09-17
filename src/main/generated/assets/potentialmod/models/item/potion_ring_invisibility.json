@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "potentialmod:item/potion_ring_invisibility"
+  }
+}
