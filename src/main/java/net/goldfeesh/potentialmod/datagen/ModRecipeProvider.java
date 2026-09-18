@@ -73,7 +73,46 @@ public class ModRecipeProvider extends FabricRecipeProvider {
                         .unlockedBy(getHasName(ModItems.POTIONRINGBASE), has(ModItems.POTIONRINGBASE))
                         .save(output);
 
+                shaped (RecipeCategory.MISC, ModItems.POTIONRINGJUMPBOOST)
+                        .pattern("GFG")
+                        .pattern("GRG")
+                        .pattern("GGG")
+                        .define('G', Items.GLOWSTONE_DUST)
+                        .define('R', ModItems.POTIONRINGBASE)
+                        .define('F', Items.RABBIT_FOOT)
+                        .unlockedBy(getHasName(ModItems.POTIONRINGBASE), has(ModItems.POTIONRINGBASE))
+                        .save(output);
+
+                shaped (RecipeCategory.MISC, ModItems.POTIONRINGTURTLEMASTER)
+                        .pattern("GSG")
+                        .pattern("SRS")
+                        .pattern("GSG")
+                        .define('G', Items.GLOWSTONE_DUST)
+                        .define('R', ModItems.POTIONRINGBASE)
+                        .define('S', Items.TURTLE_SCUTE)
+                        .unlockedBy(getHasName(ModItems.POTIONRINGBASE), has(ModItems.POTIONRINGBASE))
+                        .save(output);
+
+
+                shaped (RecipeCategory.MISC, ModItems.POTIONRINGSTRENGTH)
+                        .pattern("BBB")
+                        .pattern("BRB")
+                        .pattern("BBB")
+                        .define('B', Items.BLAZE_POWDER)
+                        .define('R', ModItems.POTIONRINGBASE)
+                        .unlockedBy(getHasName(ModItems.POTIONRINGBASE), has(ModItems.POTIONRINGBASE))
+                        .save(output);
+
+                shaped(RecipeCategory.MISC, ModItems.ULTIMATERING)
+                        .pattern(" D ")
+                        .pattern("DED")
+                        .pattern(" D ")
+                        .define('D', Items.DIAMOND)
+                        .define('E', Items.DRAGON_EGG)
+                        .unlockedBy(getHasName(ModItems.POTIONRINGBASE), has(ModItems.POTIONRINGBASE))
+                        .save(output);
             }
+
 
 
         };
