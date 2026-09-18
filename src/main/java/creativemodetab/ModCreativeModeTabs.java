@@ -21,6 +21,13 @@ public class ModCreativeModeTabs {
                         output.accept(ModItems.POTIONRINGBASE);
                         output.accept(ModItems.POTIONRINGSPEED);
                         output.accept(ModItems.POTIONRINGINVISIBILITY);
+                        output.accept(ModItems.POTIONRINGSTRENGTH);
+                        output.accept(ModItems.POTIONRINGTURTLEMASTER);
+                        output.accept(ModItems.ULTIMATERING);
+
+
+
+
                     })
                     .build());
 

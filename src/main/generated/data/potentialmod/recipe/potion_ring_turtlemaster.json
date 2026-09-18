@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "G": "minecraft:glowstone_dust",
+    "R": "potentialmod:potion_ring_base",
+    "S": "minecraft:turtle_scute"
+  },
+  "pattern": [
+    "GSG",
+    "SRS",
+    "GSG"
+  ],
+  "result": {
+    "id": "potentialmod:potion_ring_turtlemaster"
+  }
+}

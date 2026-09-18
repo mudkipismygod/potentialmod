@@ -8,6 +8,10 @@ repositories {
 		name = "Nucleoid"
 		url = 'https://maven.nucleoid.xyz/releases'
 	}
+	maven {
+		name = "Modrinth"
+		url = "https://api.modrinth.com/maven"
+	}
 }
 
 fabricApi {
@@ -26,7 +30,11 @@ dependencies {
 
 	implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
 
+	// Overflowing Bars - Displays extra armor bars
+	implementation "maven.modrinth:XD7XOrAF:IxKzb0Hv"
 
+	implementation "maven.modrinth:ohNO6lps:jUe0ucoE"  // Forge Config API Port
+	implementation "maven.modrinth:QAGBst4M:UlPkm617"   // Puzzles Lib
 }
 
 processResources {
