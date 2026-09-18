@@ -4,5 +4,9 @@
   "item.potentialmod.useless_ring": "Useless Ring",
   "item.potentialmod.potion_ring_base":"Potion Ring Base",
   "item.potentialmod.potion_ring_speed" :"Potion Ring Speed",
-  "item.potentialmod.potion_ring_invisibility" :"Potion Ring Invisibility"
+  "item.potentialmod.potion_ring_invisibility" :"Potion Ring Invisibility",
+  "item.potentialmod.potion_ring_jumpboost" :"Potion Ring Jump Boost",
+  "item.potentialmod.potion_ring_turtlemaster": "Potion Ring of the Turtle Master",
+  "item.potentialmod.potion_ring_strength": "Potion Ring Strength",
+  "item.potentialmod.ultimate_ring": "Ultimate Ring"
 }
