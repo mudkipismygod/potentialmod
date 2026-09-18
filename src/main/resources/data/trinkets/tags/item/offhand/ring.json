@@ -3,7 +3,12 @@
   "values": [
     "potentialmod:useless_ring",
     "potentialmod:potion_ring_speed",
-    "potentialmod:potion_ring_invisibility"
+    "potentialmod:potion_ring_invisibility",
+    "potentialmod:potion_ring_jumpboost",
+    "potentialmod:potion_ring_turtlemaster",
+    "potentialmod:potion_ring_strength",
+    "potentialmod:ultimate_ring"
+
 
   ]
 }
