@@ -1,8 +1,6 @@
 package net.goldfeesh.potentialmod.Item;
 
 
-/*does anyone actually care about me
-* i cant breathe*/
 
 import eu.pb4.trinkets.api.TrinketSlotAccess;
 import eu.pb4.trinkets.api.TrinketsApi;
@@ -138,7 +136,7 @@ public class ModItems {
 
     //Potion Ring Effects
 
-        public static void tick(ItemStack stack, TrinketSlotAccess slot, LivingEntity entity){
+        public static void tick(ItemStack stack, TrinketSlotAccess slot, LivingEntity entity)  {
             if (entity.level().isClientSide()) return;
             List<MobEffectInstance> templates = TRINKET_EFFECTS.get(stack.getItem());
             if (templates != null) {
