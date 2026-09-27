@@ -7,6 +7,7 @@ import eu.pb4.trinkets.api.TrinketsApi;
 import net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.goldfeesh.potentialmod.Potentialmod;
+import net.goldfeesh.potentialmod.food.ModFoods;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
@@ -25,6 +26,9 @@ import eu.pb4.trinkets.api.SlotAttributes;
 import net.minecraft.core.Holder;
 import net.minecraft.world.entity.ai.attributes.Attribute;
 import java.util.function.BiConsumer;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.server.level.ServerLevel;
+
 
 import java.util.ArrayList;
 import java.util.List;
@@ -35,19 +39,32 @@ import eu.pb4.trinkets.api.event.TrinketEquipmentAttributeModifiersCallback;
 import java.util.HashMap;
 import java.util.Map;
 
+import eu.pb4.trinkets.api.event.TrinketUnequipCallback;
+import eu.pb4.trinkets.api.TrinketInventory;
+
 
 
 public class ModItems {
     public static final Item RINGBASE = registerItem("ring_base", Item::new);
     public static final Item USELESSRING = registerItem("useless_ring", Item::new);
     public static final Item POTIONRINGBASE = registerItem("potion_ring_base", Item::new);
-    public static final Item POTIONRINGSPEED = registerItem("potion_ring_speed", Item::new);
-    public static final Item POTIONRINGINVISIBILITY = registerItem("potion_ring_invisibility", Item::new);
-    public static final Item POTIONRINGJUMPBOOST = registerItem("potion_ring_jumpboost", Item::new);
-    public static final Item POTIONRINGTURTLEMASTER = registerItem("potion_ring_turtlemaster", Item::new);
-    public static final Item POTIONRINGSTRENGTH = registerItem("potion_ring_strength", Item::new);
+    public static final Item POTIONRINGSPEED = registerItemWithDurability("potion_ring_speed", Item::new, 1000);
+    public static final Item POTIONRINGINVISIBILITY = registerItemWithDurability("potion_ring_invisibility", Item::new, 1000);
+    public static final Item POTIONRINGJUMPBOOST = registerItemWithDurability("potion_ring_jumpboost", Item::new, 1000);
+    public static final Item POTIONRINGTURTLEMASTER = registerItemWithDurability("potion_ring_turtlemaster", Item::new, 1000);
+    public static final Item POTIONRINGSTRENGTH = registerItemWithDurability("potion_ring_strength", Item::new, 1000);
+    public static final Item MEGUMI = registerItem(
+            "megumi_png",
+            settings -> new Item(
+                    settings.food(
+                            ModFoods.MEGUMI,
+                            ModFoods.MEGUMI_CONSUMABLE
+                    )
+            )
+    );
 
-    public static final Item ULTIMATERING = registerItem("ultimate_ring", Item::new);
+    public static final Item ULTIMATERING = registerItem("ultimate_ring", Item::new, 1);
+
     private static final Map<Item, Double> ARMOR_TRINKETS = new HashMap<>();
    // private static final Map<Item, MobEffectInstance> TRINKET_EFFECTS = new HashMap<>();
     private static final Map<Item, List<MobEffectInstance>> TRINKET_EFFECTS = new HashMap<>();
@@ -57,11 +74,25 @@ public class ModItems {
 
 
 
+//basic registration
+    private static Item registerItem(String name, Function<Item.Properties, Item> function, int maxStack){
+        return Registry.register(BuiltInRegistries.ITEM, Identifier.fromNamespaceAndPath(Potentialmod.MOD_ID, name),
+                function.apply(new Item.Properties()
+                        .setId(ResourceKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(Potentialmod.MOD_ID, name)))
+                        .stacksTo(maxStack)));
+    }
 
     private static Item registerItem(String name, Function<Item.Properties, Item> function){
-        return Registry.register(BuiltInRegistries.ITEM, Identifier.fromNamespaceAndPath(Potentialmod.MOD_ID, name),
-                function.apply(new Item.Properties().setId(ResourceKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(Potentialmod.MOD_ID, name)))));
+        return registerItem(name, function, 64);
     }
+//durability registration
+    private static Item registerItemWithDurability(String name, Function<Item.Properties, Item> function, int durability){
+        return Registry.register(BuiltInRegistries.ITEM, Identifier.fromNamespaceAndPath(Potentialmod.MOD_ID, name),
+                function.apply(new Item.Properties()
+                        .setId(ResourceKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(Potentialmod.MOD_ID, name)))
+                        .durability(durability)));
+    }
+
 
 
 
@@ -91,10 +122,20 @@ public class ModItems {
                         )
                 );
             }
+
+
+        });
+        TrinketUnequipCallback.EVENT.register((stack, slot, entity) -> {
+            if (stack.is(ULTIMATERING)) {
+                TrinketInventory inv = TrinketsApi.getAttachment(entity).getInventory("offhand/ring");
+                if (inv != null) {
+                    inv.updateSlotCount();
+                }
+            }
         });
 
         TrinketCallback.setCallback(ULTIMATERING, new TrinketCallback() {
-            private final Holder<Attribute> ringSlotModifier = SlotAttributes.createAttributeForSlot("offarmorhand/ring");
+            private final Holder<Attribute> ringSlotModifier = SlotAttributes.createAttributeForSlot("offhand/ring");
 
             @Override
             public void forEachTrinketModifier(ItemStack stack, TrinketSlotAccess slot, LivingEntity entity, Identifier id,
@@ -136,16 +177,28 @@ public class ModItems {
 
     //Potion Ring Effects
 
-        public static void tick(ItemStack stack, TrinketSlotAccess slot, LivingEntity entity)  {
+        public static void tick(ItemStack stack, TrinketSlotAccess slot, LivingEntity entity) {
             if (entity.level().isClientSide()) return;
             List<MobEffectInstance> templates = TRINKET_EFFECTS.get(stack.getItem());
             if (templates != null) {
                 for (MobEffectInstance template : templates) {
                     entity.addEffect(new MobEffectInstance(template));
                 }
+                if (entity instanceof ServerPlayer serverPlayer) {
+                    stack.hurtAndBreak(1, (ServerLevel) entity.level(), serverPlayer, brokenItem -> {
+                        ItemStack replacement = new ItemStack(POTIONRINGBASE);
+
+                        if (!serverPlayer.getInventory().add(replacement)) {
+                            serverPlayer.drop(replacement, false, false);
+                        }
+                    });
+                }
+
+
+
             }
+
+
         }
-
-
 
 }

@@ -30,5 +30,7 @@ public class ModModelProvider extends FabricModelProvider {
         itemModelGenerators.generateFlatItem(ModItems.POTIONRINGTURTLEMASTER,ModelTemplates.FLAT_ITEM);
         itemModelGenerators.generateFlatItem(ModItems.POTIONRINGSTRENGTH,ModelTemplates.FLAT_ITEM);
         itemModelGenerators.generateFlatItem(ModItems.ULTIMATERING,ModelTemplates.FLAT_ITEM);
+        itemModelGenerators.generateFlatItem(ModItems.MEGUMI,ModelTemplates.FLAT_ITEM);
+
     }
 }
