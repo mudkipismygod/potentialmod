@@ -32,6 +32,20 @@ public class ModCreativeModeTabs {
                     .build());
 
 
+    public static final CreativeModeTab MEGUMI = Registry.register(BuiltInRegistries.CREATIVE_MODE_TAB,
+            Identifier.fromNamespaceAndPath(Potentialmod.MOD_ID, "megumi"),
+            FabricCreativeModeTab.builder().icon(() -> new ItemStack(ModItems.MEGUMI))
+                    .title(Component.translatable("creativemodetab.potentialmod.megumi"))
+                    .displayItems((parameters, output) -> {
+                        output.accept(ModItems.MEGUMI);
+
+
+
+                    })
+                    .build());
+
+
+
     public static void registerModCreativeModeTabs(){
         Potentialmod.LOGGER.info("Registering Creative Mode Tabs for" + Potentialmod.MOD_ID
         );
