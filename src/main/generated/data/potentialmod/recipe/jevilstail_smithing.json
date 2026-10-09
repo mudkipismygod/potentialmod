@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:smithing_transform",
+  "addition": "potentialmod:potion_ring_base",
+  "base": "minecraft:iron_leggings",
+  "result": {
+    "id": "potentialmod:jevilstail"
+  },
+  "template": "potentialmod:jevilstail_upgrade_smithing_template"
+}

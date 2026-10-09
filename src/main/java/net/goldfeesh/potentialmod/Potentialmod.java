@@ -4,6 +4,9 @@ import creativemodetab.ModCreativeModeTabs;
 import net.fabricmc.api.ModInitializer;
 
 import net.goldfeesh.potentialmod.Item.ModItems;
+import net.goldfeesh.potentialmod.block.ModBlocks;
+import net.goldfeesh.potentialmod.block.entity.ModBlockEntities;
+import net.goldfeesh.potentialmod.datagen.ModBlocksTagProvider;
 import net.minecraft.resources.Identifier;
 
 import org.slf4j.Logger;
@@ -20,6 +23,9 @@ public class Potentialmod implements ModInitializer {
 		ModCreativeModeTabs.registerModCreativeModeTabs();
 
 		ModItems.registerModItems();
+		ModBlocks.registerModBlocks();
+		ModBlockEntities.registerBlockEntities();
+
 
 	}
 

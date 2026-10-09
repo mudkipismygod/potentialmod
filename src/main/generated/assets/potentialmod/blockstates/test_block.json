@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "potentialmod:block/test_block"
+    }
+  }
+}

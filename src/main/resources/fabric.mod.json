@@ -18,6 +18,9 @@
 		"main": [
 			"net.goldfeesh.potentialmod.Potentialmod"
 		],
+		"client": [
+			"net.goldfeesh.potentialmod.PotentialmodClient"
+		],
 		"fabric-datagen": [
 			"net.goldfeesh.potentialmod.PotentialmodDataGenerator"
 		]

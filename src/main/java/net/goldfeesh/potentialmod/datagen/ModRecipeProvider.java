@@ -7,8 +7,11 @@ import net.minecraft.core.HolderLookup;
 import net.minecraft.data.recipes.RecipeCategory;
 import net.minecraft.data.recipes.RecipeOutput;
 import net.minecraft.data.recipes.RecipeProvider;
+import net.minecraft.data.recipes.SmithingTransformRecipeBuilder;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.CookingBookCategory;
+import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.level.ItemLike;
 
 import java.util.List;
@@ -110,6 +113,16 @@ public class ModRecipeProvider extends FabricRecipeProvider {
                         .define('E', Items.DRAGON_EGG)
                         .unlockedBy(getHasName(ModItems.POTIONRINGBASE), has(ModItems.POTIONRINGBASE))
                         .save(output);
+
+                SmithingTransformRecipeBuilder.smithing(
+                                Ingredient.of(ModItems.JEVILSTAILTEMPLATE),  // template
+                                Ingredient.of(Items.IRON_LEGGINGS),                          // base item
+                                Ingredient.of(ModItems.POTIONRINGBASE), // aaded item
+                                //this is just for testing purposes rn
+                                RecipeCategory.COMBAT,
+                                ModItems.JEVILSTAIL)                                         // result
+                        .unlocks("has_air", has(Items.AIR))
+                        .save(output, Identifier.fromNamespaceAndPath("potentialmod", "jevilstail_smithing").toString());
             }
 
 

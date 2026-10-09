@@ -41,7 +41,7 @@ import java.util.Map;
 
 import eu.pb4.trinkets.api.event.TrinketUnequipCallback;
 import eu.pb4.trinkets.api.TrinketInventory;
-
+import net.minecraft.world.item.equipment.ArmorType;
 
 
 public class ModItems {
@@ -62,6 +62,7 @@ public class ModItems {
                     )
             )
     );
+    public static final Item JEVILSTAILTEMPLATE = registerItem("jevilstail_upgrade_smithing_template", Item::new);
 
     public static final Item ULTIMATERING = registerItem("ultimate_ring", Item::new, 1);
 
@@ -93,7 +94,7 @@ public class ModItems {
                         .durability(durability)));
     }
 
-
+//ok after looking at it again this is really weird but im scared to touch it so it stays, atleast i think its weird
 
 
 
@@ -105,6 +106,11 @@ public class ModItems {
         TRINKET_EFFECTS.computeIfAbsent(item, k -> new ArrayList<>()).add(effect);
     }
 
+
+
+    public static final Item JEVILSTAIL = registerItem("jevilstail",
+            properties -> new Item(properties.humanoidArmor(ModArmorMaterials.JEVILSTAIL, ArmorType.LEGGINGS)
+                    .durability(600)));
 
 
     public static void registerModItems(){
@@ -146,6 +152,8 @@ public class ModItems {
                 );
             }
         });
+
+
 
         registerArmorTrinket(USELESSRING, 1.0);
         registerArmorTrinket(ULTIMATERING, 20.0);
