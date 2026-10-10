@@ -20,15 +20,27 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jspecify.annotations.Nullable;
 
+//reotation imports
+
+import net.minecraft.core.Direction;
+import net.minecraft.world.item.context.BlockPlaceContext;
+import net.minecraft.world.level.block.HorizontalDirectionalBlock;
+import net.minecraft.world.level.block.state.StateDefinition;
+import net.minecraft.world.level.block.state.properties.EnumProperty;
+
+
+
 public class InfuserBlock extends BaseEntityBlock {
 
 
     public static final VoxelShape SHAPE = Block.box(0, 0, 0,16, 16, 16);
+    public static final EnumProperty<Direction> FACING = HorizontalDirectionalBlock.FACING;
 
     private static MapCodec<InfuserBlock> CODEC = simpleCodec(InfuserBlock::new);
 
     public InfuserBlock(Properties properties) {
         super(properties);
+        registerDefaultState(stateDefinition.any().setValue(FACING, Direction.NORTH));
     }
 
     @Override
@@ -98,5 +110,16 @@ public class InfuserBlock extends BaseEntityBlock {
         return InteractionResult.SUCCESS;
 
 
+    }
+
+    //rotation stuffs
+    @Override
+    protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
+        builder.add(FACING);
+    }
+
+    @Override
+    public BlockState getStateForPlacement(BlockPlaceContext context) {
+        return defaultBlockState().setValue(FACING, context.getHorizontalDirection().getOpposite());
     }
 }

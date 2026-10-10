@@ -16,9 +16,13 @@ public class ModModelProvider extends FabricModelProvider {
     @Override
     public void generateBlockStateModels(BlockModelGenerators blockModelGenerators) {
         blockModelGenerators.createTrivialCube(ModBlocks.TESTBLOCK);
-        blockModelGenerators.createTrivialCube(ModBlocks.INFUSER_BLOCK);
+
+        blockModelGenerators.createNonTemplateHorizontalBlock(ModBlocks.INFUSER_BLOCK);
+
 
     }
+
+
 
     @Override
     public void generateItemModels(ItemModelGenerators itemModelGenerators) {

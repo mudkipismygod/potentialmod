@@ -1,7 +1,19 @@
 {
   "variants": {
-    "": {
+    "facing=east": {
+      "model": "potentialmod:block/infuser",
+      "y": 90
+    },
+    "facing=north": {
       "model": "potentialmod:block/infuser"
+    },
+    "facing=south": {
+      "model": "potentialmod:block/infuser",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "potentialmod:block/infuser",
+      "y": 270
     }
   }
 }
